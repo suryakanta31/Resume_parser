@@ -34,16 +34,12 @@ if nlp and SKILLS_LIST:
     
     patterns = []
     for skill in SKILLS_LIST:
-        # Create case-insensitive patterns
-        # For "Node.js", we want to match "node.js", "Node.js", "NODE.JS"
-        # spaCy's LOWER attribute handles case-insensitive matching
-        patterns.append({"label": "SKILL", "pattern": [{"LOWER": skill["name"].lower()}]})
-        
-        # Also handle multi-word skills like "React Native"
-        if " " in skill["name"]:
-            tokens = skill["name"].split()
-            token_patterns = [{"LOWER": t.lower()} for t in tokens]
-            patterns.append({"label": "SKILL", "pattern": token_patterns})
+        # Use nlp.make_doc to ensure pattern tokens match how text is actually tokenized
+        # This fixes issues with "C#", "Node.js", "ASP.NET" where simple split() might fail
+        # if tokenizer splits them differently.
+        pattern_doc = nlp.make_doc(skill["name"])
+        pattern = [{"LOWER": token.text.lower()} for token in pattern_doc]
+        patterns.append({"label": "SKILL", "pattern": pattern})
 
     ruler.add_patterns(patterns)
 

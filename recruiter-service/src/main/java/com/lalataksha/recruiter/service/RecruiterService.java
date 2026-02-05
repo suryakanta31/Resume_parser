@@ -17,6 +17,7 @@ public class RecruiterService {
     private CandidateRepository candidateRepository;
 
     public Page<Candidate> searchCandidates(List<String> skills, Double minExperience, Double maxExperience,
+            Integer minScore,
             Pageable pageable) {
 
         // Relax maxExperience to be inclusive (e.g. 15 -> 15.99)
@@ -30,9 +31,10 @@ public class RecruiterService {
             List<String> lowerSkills = skills.stream()
                     .map(String::toLowerCase)
                     .collect(Collectors.toList());
-            return candidateRepository.findBySkillsAndExperience(lowerSkills, minExperience, adjustedMaxInfo, pageable);
+            return candidateRepository.findBySkillsAndExperience(lowerSkills, minExperience, adjustedMaxInfo, minScore,
+                    pageable);
         } else {
-            return candidateRepository.findAllByExperience(minExperience, adjustedMaxInfo, pageable);
+            return candidateRepository.findAllByExperience(minExperience, adjustedMaxInfo, minScore, pageable);
         }
     }
 

@@ -14,6 +14,7 @@ class Candidate(Base):
     parsing_confidence = Column(Float, nullable=True)
     parsing_time_ms = Column(Integer, nullable=True)
     parsed_data = Column(JSON, nullable=True) # Full JSON dump for backup/easy access
+    resume_quality_score = Column(Integer, nullable=True) # 0-100 score from ScoringEngine
     
     # Extracted Personal Info
     full_name = Column(String, nullable=True)

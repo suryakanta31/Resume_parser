@@ -97,6 +97,10 @@ async def upload_resume(file: UploadFile = File(...), db: Session = Depends(get_
             candidate.parsing_confidence = parsed_result["metadata"]["overall_confidence"]
             candidate.parsing_time_ms = parsed_result["metadata"]["parsing_time_ms"]
             
+            # Save Resume Quality Score (0-100)
+            if "confidence_analysis" in parsed_result:
+                candidate.resume_quality_score = parsed_result["confidence_analysis"].get("resume_confidence_percentage")
+
             # Map Personal Info
             p_info = parsed_result["personal_info"]
             candidate.full_name = p_info.get("full_name")

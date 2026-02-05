@@ -386,5 +386,69 @@
     {
         "name": "Jetpack Compose",
         "category": "Mobile"
+    },
+    {
+        "name": ".NET Core",
+        "category": "Backend Frameworks"
+    },
+    {
+        "name": "ASP.NET MVC",
+        "category": "Backend Frameworks"
+    },
+    {
+        "name": "Web API",
+        "category": "Backend Frameworks"
+    },
+    {
+        "name": "Entity Framework Core",
+        "category": "Databases"
+    },
+    {
+        "name": "Dapper",
+        "category": "Databases"
+    },
+    {
+        "name": "ADO.NET",
+        "category": "Databases"
+    },
+    {
+        "name": "Azure App Services",
+        "category": "Cloud & DevOps"
+    },
+    {
+        "name": "Azure SQL",
+        "category": "Cloud & DevOps"
+    },
+    {
+        "name": "Azure Functions",
+        "category": "Cloud & DevOps"
+    },
+    {
+        "name": "Microservices",
+        "category": "Concepts"
+    },
+    {
+        "name": "REST APIs",
+        "category": "Concepts"
+    },
+    {
+        "name": "Clean Architecture",
+        "category": "Concepts"
+    },
+    {
+        "name": "CI/CD Pipelines",
+        "category": "Cloud & DevOps"
+    },
+    {
+        "name": "OAuth2",
+        "category": "Security"
+    },
+    {
+        "name": "JWT",
+        "category": "Security"
+    },
+    {
+        "name": "Role-Based Security",
+        "category": "Security"
     }
 ]

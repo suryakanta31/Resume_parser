@@ -24,14 +24,17 @@ public class RecruiterController {
             @RequestParam(required = false) List<String> skills,
             @RequestParam(required = false) Double minExperience,
             @RequestParam(required = false) Double maxExperience,
+            @RequestParam(required = false) Integer minScore,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
-        
-        // Default sort is handled by custom query, but PageRequest requires a param if we passed it purely. 
+
+        // Default sort is handled by custom query, but PageRequest requires a param if
+        // we passed it purely.
         // Here our repository logic handles the custom order.
-        return ResponseEntity.ok(recruiterService.searchCandidates(skills, minExperience, maxExperience, PageRequest.of(page, size)));
+        return ResponseEntity.ok(recruiterService.searchCandidates(skills, minExperience, maxExperience, minScore,
+                PageRequest.of(page, size)));
     }
-    
+
     @GetMapping("/candidate/{id}")
     public ResponseEntity<Candidate> getCandidate(@PathVariable String id) {
         Candidate candidate = recruiterService.getCandidate(id);

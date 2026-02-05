@@ -74,7 +74,8 @@ const RecruiterSearch = () => {
                         />
                     </div>
 
-                    {/* Search Button */}
+
+
                     <div className="md:col-span-2">
                         <button
                             type="submit"
@@ -106,8 +107,21 @@ const RecruiterSearch = () => {
                                             <h4 className="font-bold text-lg text-gray-900 group-hover:text-blue-600 transition-colors">{candidate.fullName}</h4>
                                             <p className="text-sm text-gray-500">{candidate.currentJobTitle || 'Job Title Not Set'}</p>
                                         </div>
-                                        <div className="bg-blue-50 text-blue-700 font-bold text-xs px-2 py-1 rounded-md">
-                                            {candidate.totalExperienceYears} Yrs
+                                        <div className="flex gap-2">
+                                            {(candidate.resumeQualityScore != null || candidate.parsingConfidence != null) && (
+                                                <div className={`text-xs font-bold px-2 py-1 rounded-md ${(candidate.resumeQualityScore || candidate.parsingConfidence * 100) >= 80 ? 'bg-green-100 text-green-700' :
+                                                    (candidate.resumeQualityScore || candidate.parsingConfidence * 100) >= 50 ? 'bg-yellow-100 text-yellow-700' :
+                                                        'bg-red-100 text-red-700'
+                                                    }`}>
+                                                    {candidate.resumeQualityScore != null
+                                                        ? `${candidate.resumeQualityScore}% Match`
+                                                        : `${Math.round(candidate.parsingConfidence * 100)}% Match`
+                                                    }
+                                                </div>
+                                            )}
+                                            <div className="bg-blue-50 text-blue-700 font-bold text-xs px-2 py-1 rounded-md">
+                                                {candidate.totalExperienceYears} Yrs
+                                            </div>
                                         </div>
                                     </div>
 

@@ -42,6 +42,12 @@ public class Candidate {
     @Column(name = "current_company")
     private String currentCompany;
 
+    @Column(name = "parsing_confidence")
+    private Double parsingConfidence;
+
+    @Column(name = "resume_quality_score")
+    private Integer resumeQualityScore;
+
     @OneToMany(mappedBy = "candidate", fetch = FetchType.LAZY)
     private List<CandidateSkill> skills;
 

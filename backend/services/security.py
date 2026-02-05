@@ -36,7 +36,11 @@ async def validate_file(file: UploadFile):
         # Exception for DOCX which often appears as 'application/zip'
         if mime_type == "application/zip" and file.filename.endswith(".docx"):
             pass
+        elif mime_type == "application/octet-stream" and (file.filename.endswith(".pdf") or file.filename.endswith(".docx")):
+            # Allow generic binary if extension matches
+            pass
         else:
+             print(f"REJECTED FILE: {file.filename} with mime {mime_type}")
              raise HTTPException(
                 status_code=400, 
                 detail=f"Invalid file type detected ({mime_type}). Only PDF and DOCX are allowed."
