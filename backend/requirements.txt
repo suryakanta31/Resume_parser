@@ -1,0 +1,20 @@
+fastapi
+uvicorn
+python-multipart
+sqlalchemy
+pdfplumber
+python-docx
+spacy
+python-dateutil
+phonenumbers
+aiofiles
+python-magic-bin
+psycopg2-binary
+python-dotenv
+pytesseract
+pdf2image
+dateparser
+
+python-magic-bin; sys_platform == 'win32'
+python-magic; sys_platform != 'win32'
+langdetect

@@ -1,0 +1,390 @@
+[
+    {
+        "name": "Python",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Java",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "C++",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "JavaScript",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "TypeScript",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Golang",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Ruby",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "PHP",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Swift",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Kotlin",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Rust",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "C#",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Scala",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Perl",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "R",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Matlab",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Dart",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Objective-C",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Assembly",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "VBA",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Lua",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Groovy",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Visual Basic",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Haskell",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Elixir",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Clojure",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "F#",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Erlang",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "Fortran",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "COBOL",
+        "category": "Programming Languages"
+    },
+    {
+        "name": "React",
+        "category": "Frontend Frameworks"
+    },
+    {
+        "name": "Angular",
+        "category": "Frontend Frameworks"
+    },
+    {
+        "name": "Vue.js",
+        "category": "Frontend Frameworks"
+    },
+    {
+        "name": "Next.js",
+        "category": "Frontend Frameworks"
+    },
+    {
+        "name": "Nuxt.js",
+        "category": "Frontend Frameworks"
+    },
+    {
+        "name": "Svelte",
+        "category": "Frontend Frameworks"
+    },
+    {
+        "name": "Ember.js",
+        "category": "Frontend Frameworks"
+    },
+    {
+        "name": "Backbone.js",
+        "category": "Frontend Frameworks"
+    },
+    {
+        "name": "jQuery",
+        "category": "Frontend Frameworks"
+    },
+    {
+        "name": "Bootstrap",
+        "category": "Frontend Frameworks"
+    },
+    {
+        "name": "Tailwind CSS",
+        "category": "Frontend Frameworks"
+    },
+    {
+        "name": "Material UI",
+        "category": "Frontend Frameworks"
+    },
+    {
+        "name": "Chakra UI",
+        "category": "Frontend Frameworks"
+    },
+    {
+        "name": "Node.js",
+        "category": "Backend Frameworks"
+    },
+    {
+        "name": "Express.js",
+        "category": "Backend Frameworks"
+    },
+    {
+        "name": "Django",
+        "category": "Backend Frameworks"
+    },
+    {
+        "name": "Flask",
+        "category": "Backend Frameworks"
+    },
+    {
+        "name": "FastAPI",
+        "category": "Backend Frameworks"
+    },
+    {
+        "name": "Spring Boot",
+        "category": "Backend Frameworks"
+    },
+    {
+        "name": "Rails",
+        "category": "Backend Frameworks"
+    },
+    {
+        "name": "Laravel",
+        "category": "Backend Frameworks"
+    },
+    {
+        "name": "Symfony",
+        "category": "Backend Frameworks"
+    },
+    {
+        "name": "ASP.NET Core",
+        "category": "Backend Frameworks"
+    },
+    {
+        "name": "NestJS",
+        "category": "Backend Frameworks"
+    },
+    {
+        "name": "TensorFlow",
+        "category": "AI/ML"
+    },
+    {
+        "name": "PyTorch",
+        "category": "AI/ML"
+    },
+    {
+        "name": "Keras",
+        "category": "AI/ML"
+    },
+    {
+        "name": "Scikit-learn",
+        "category": "AI/ML"
+    },
+    {
+        "name": "Pandas",
+        "category": "Data Science"
+    },
+    {
+        "name": "NumPy",
+        "category": "Data Science"
+    },
+    {
+        "name": "Matplotlib",
+        "category": "Data Science"
+    },
+    {
+        "name": "Seaborn",
+        "category": "Data Science"
+    },
+    {
+        "name": "OpenCV",
+        "category": "AI/ML"
+    },
+    {
+        "name": "NLTK",
+        "category": "AI/ML"
+    },
+    {
+        "name": "Spacy",
+        "category": "AI/ML"
+    },
+    {
+        "name": "Hugging Face",
+        "category": "AI/ML"
+    },
+    {
+        "name": "Transformers",
+        "category": "AI/ML"
+    },
+    {
+        "name": "AWS",
+        "category": "Cloud & DevOps"
+    },
+    {
+        "name": "Azure",
+        "category": "Cloud & DevOps"
+    },
+    {
+        "name": "GCP",
+        "category": "Cloud & DevOps"
+    },
+    {
+        "name": "Docker",
+        "category": "Cloud & DevOps"
+    },
+    {
+        "name": "Kubernetes",
+        "category": "Cloud & DevOps"
+    },
+    {
+        "name": "Jenkins",
+        "category": "Cloud & DevOps"
+    },
+    {
+        "name": "GitLab CI",
+        "category": "Cloud & DevOps"
+    },
+    {
+        "name": "GitHub Actions",
+        "category": "Cloud & DevOps"
+    },
+    {
+        "name": "CircleCI",
+        "category": "Cloud & DevOps"
+    },
+    {
+        "name": "Terraform",
+        "category": "Cloud & DevOps"
+    },
+    {
+        "name": "Ansible",
+        "category": "Cloud & DevOps"
+    },
+    {
+        "name": "PostgreSQL",
+        "category": "Databases"
+    },
+    {
+        "name": "MySQL",
+        "category": "Databases"
+    },
+    {
+        "name": "MongoDB",
+        "category": "Databases"
+    },
+    {
+        "name": "Redis",
+        "category": "Databases"
+    },
+    {
+        "name": "Elasticsearch",
+        "category": "Databases"
+    },
+    {
+        "name": "Oracle",
+        "category": "Databases"
+    },
+    {
+        "name": "SQL Server",
+        "category": "Databases"
+    },
+    {
+        "name": "SQLite",
+        "category": "Databases"
+    },
+    {
+        "name": "GraphQL",
+        "category": "Databases"
+    },
+    {
+        "name": "Firestore",
+        "category": "Databases"
+    },
+    {
+        "name": "DynamoDB",
+        "category": "Databases"
+    },
+    {
+        "name": "Cassandra",
+        "category": "Databases"
+    },
+    {
+        "name": "React Native",
+        "category": "Mobile"
+    },
+    {
+        "name": "Flutter",
+        "category": "Mobile"
+    },
+    {
+        "name": "iOS",
+        "category": "Mobile"
+    },
+    {
+        "name": "Android",
+        "category": "Mobile"
+    },
+    {
+        "name": "Xamarin",
+        "category": "Mobile"
+    },
+    {
+        "name": "SwiftUI",
+        "category": "Mobile"
+    },
+    {
+        "name": "Jetpack Compose",
+        "category": "Mobile"
+    }
+]
