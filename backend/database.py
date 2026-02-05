@@ -9,7 +9,9 @@ load_dotenv()
 
 # Get DB URL from env or use default (PostgreSQL)
 # Format: postgresql://user:password@localhost/dbname
-SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:password@localhost/resume_parser_db")
+SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL")
+if not SQLALCHEMY_DATABASE_URL:
+    raise ValueError("DATABASE_URL environment variable is not set")
 
 # Create engine (check_same_thread is NOT needed for Postgres, only SQLite)
 # Pooling Optimization:

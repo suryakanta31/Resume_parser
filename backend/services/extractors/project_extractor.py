@@ -1,5 +1,6 @@
 from typing import List, Dict
 import re
+from services.text_utils import TextUtils
 
 def extract_projects(text: str) -> List[Dict[str, str]]:
     """
@@ -29,8 +30,16 @@ def extract_projects(text: str) -> List[Dict[str, str]]:
         is_header = False
         
         # very simple heuristic: if it looks like a title (short, no sentences)
-        if len(line) < 60 and not line.endswith('.') and not line.strip().startswith(('•', '●', '-', '*')):
-             is_header = True
+        if len(line) < 60 and not line.endswith('.'):
+            # Check for bullet points
+            if line.strip().startswith(('•', '●', '-', '*')):
+                 # If previous line was empty or it's a list item that looks like a title
+                 if len(line) < 40:
+                      is_header = True
+                      # remove bullet
+                      line = re.sub(r'^[•●\-*]\s*', '', line)
+            elif not line.strip().startswith(('•', '●', '-', '*')):
+                 is_header = True
         
         if is_header and (not current_project or len(current_project.get("description", "")) > 20):
             # Save previous
@@ -38,16 +47,16 @@ def extract_projects(text: str) -> List[Dict[str, str]]:
                 projects.append(current_project)
                 
             current_project = {
-                "name": line,
+                "name": TextUtils.clean_markdown(line),
                 "description": ""
             }
         else:
             if current_project:
-                current_project["description"] += line + " "
+                current_project["description"] += TextUtils.clean_markdown(line) + " "
             elif i == 0:
                  # First line is probably a project name even if long?
                  current_project = {
-                    "name": line,
+                    "name": TextUtils.clean_markdown(line),
                     "description": ""
                  }
 

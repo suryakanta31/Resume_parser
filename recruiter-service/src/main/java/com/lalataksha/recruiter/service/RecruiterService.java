@@ -18,14 +18,21 @@ public class RecruiterService {
 
     public Page<Candidate> searchCandidates(List<String> skills, Double minExperience, Double maxExperience,
             Pageable pageable) {
+
+        // Relax maxExperience to be inclusive (e.g. 15 -> 15.99)
+        Double adjustedMaxInfo = maxExperience;
+        if (adjustedMaxInfo != null) {
+            adjustedMaxInfo += 0.99;
+        }
+
         if (skills != null && !skills.isEmpty()) {
             // Lowercase matching
             List<String> lowerSkills = skills.stream()
                     .map(String::toLowerCase)
                     .collect(Collectors.toList());
-            return candidateRepository.findBySkillsAndExperience(lowerSkills, minExperience, maxExperience, pageable);
+            return candidateRepository.findBySkillsAndExperience(lowerSkills, minExperience, adjustedMaxInfo, pageable);
         } else {
-            return candidateRepository.findAllByExperience(minExperience, maxExperience, pageable);
+            return candidateRepository.findAllByExperience(minExperience, adjustedMaxInfo, pageable);
         }
     }
 

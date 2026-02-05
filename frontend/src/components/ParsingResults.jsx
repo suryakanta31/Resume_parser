@@ -74,7 +74,7 @@ const ParsingResults = ({ data }) => {
                     <p className="text-blue-100 mb-6">Review and verify the extracted candidate information</p>
 
                     <div className="flex justify-center mb-6">
-                        <div className="relative w-32 h-32 flex items-center justify-center">
+                        <div className="relative w-32 h-32 flex items-center justify-center group cursor-help">
                             <svg className="w-full h-full" viewBox="0 0 36 36">
                                 <path
                                     className="text-blue-500/30"
@@ -84,19 +84,34 @@ const ParsingResults = ({ data }) => {
                                     strokeWidth="3"
                                 />
                                 <path
-                                    className="text-white drop-shadow-lg"
+                                    className={`drop-shadow-lg transition-all duration-1000 ease-out ${Number(confidencePercent) > 80 ? 'text-emerald-400' :
+                                        Number(confidencePercent) > 50 ? 'text-yellow-400' : 'text-red-400'
+                                        }`}
                                     strokeDasharray={`${confidencePercent}, 100`}
                                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                                     fill="none"
                                     stroke="currentColor"
                                     strokeWidth="3"
-                                    strokeLinecap="round" // Fixed property name
+                                    strokeLinecap="round"
                                 />
                             </svg>
                             <div className="absolute inset-0 flex flex-col items-center justify-center">
                                 <span className="text-4xl font-bold">{confidencePercent}%</span>
                                 <span className="text-xs uppercase tracking-wide opacity-80">Confidence</span>
                             </div>
+
+                            {/* Hover Tooltip for Confidence Factors */}
+                            {data.data.confidence_analysis && (
+                                <div className="absolute top-full mt-2 w-64 p-4 bg-gray-900 text-white text-xs rounded-xl shadow-2xl opacity-0 group-hover:opacity-100 transition-opacity z-50 pointer-events-none text-left">
+                                    <p className="font-bold text-sm mb-1 text-emerald-300">{data.data.confidence_analysis.confidence_level} Confidence</p>
+                                    <p className="mb-2 italic opacity-90">{data.data.confidence_analysis.confidence_summary}</p>
+                                    <ul className="list-disc pl-4 space-y-1">
+                                        {data.data.confidence_analysis.confidence_factors.map((factor, i) => (
+                                            <li key={i}>{factor}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
                         </div>
                     </div>
 
@@ -164,7 +179,6 @@ const ParsingResults = ({ data }) => {
                                     </td>
                                 </tr>
                                 <tr className="hover:bg-gray-50/50 transition-colors">
-                                    <td className="py-4 px-4 text-gray-400 font-bold uppercase text-xs tracking-wider">Location</td>
                                     <td className="py-4 px-4 text-gray-700 font-medium">
                                         {isEditing ? (
                                             <div className="flex gap-2">
@@ -174,6 +188,25 @@ const ParsingResults = ({ data }) => {
                                             </div>
                                         ) : (
                                             [personal_info.location?.city, personal_info.location?.state, personal_info.location?.country].filter(Boolean).join(", ") || "N/A"
+                                        )}
+                                    </td>
+                                </tr>
+                                <tr className="hover:bg-gray-50/50 transition-colors">
+                                    <td className="py-4 px-4 text-gray-400 font-bold uppercase text-xs tracking-wider">Online Presence</td>
+                                    <td className="py-4 px-4 text-gray-700 font-medium">
+                                        {isEditing ? (
+                                            <div className="flex flex-col gap-2">
+                                                <input placeholder="LinkedIn URL" className="border p-2 rounded" value={personal_info.urls?.linkedin || ""} onChange={(e) => handleNestedChange('personal_info', 'urls', 'linkedin', e.target.value)} />
+                                                <input placeholder="GitHub URL" className="border p-2 rounded" value={personal_info.urls?.github || ""} onChange={(e) => handleNestedChange('personal_info', 'urls', 'github', e.target.value)} />
+                                                <input placeholder="Portfolio URL" className="border p-2 rounded" value={personal_info.urls?.portfolio || ""} onChange={(e) => handleNestedChange('personal_info', 'urls', 'portfolio', e.target.value)} />
+                                            </div>
+                                        ) : (
+                                            <div className="flex gap-3">
+                                                {personal_info.urls?.linkedin && <a href={personal_info.urls.linkedin} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">LinkedIn</a>}
+                                                {personal_info.urls?.github && <a href={personal_info.urls.github} target="_blank" rel="noopener noreferrer" className="text-gray-800 hover:underline">GitHub</a>}
+                                                {personal_info.urls?.portfolio && <a href={personal_info.urls.portfolio} target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline">Portfolio</a>}
+                                                {!personal_info.urls?.linkedin && !personal_info.urls?.github && !personal_info.urls?.portfolio && <span className="text-gray-400 italic">No links found</span>}
+                                            </div>
                                         )}
                                     </td>
                                 </tr>
@@ -213,8 +246,8 @@ const ParsingResults = ({ data }) => {
                         <div className="flex flex-wrap justify-center gap-3">
                             {skills.map((skill, idx) => (
                                 <span key={idx} className={`px-4 py-2 rounded-full border text-sm font-semibold shadow-sm ${skill.proficiency === 'expert' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' :
-                                        skill.proficiency === 'advanced' ? 'bg-blue-50 text-blue-700 border-blue-200' :
-                                            'bg-white text-gray-700 border-gray-200'
+                                    skill.proficiency === 'advanced' ? 'bg-blue-50 text-blue-700 border-blue-200' :
+                                        'bg-white text-gray-700 border-gray-200'
                                     }`}>
                                     {skill.name}
                                 </span>
@@ -297,6 +330,36 @@ const ParsingResults = ({ data }) => {
                                 )}
                             </tbody>
                         </table>
+                    </div>
+                </div>
+
+                {/* 7. Projects Section */}
+                <div className="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden">
+                    <div className="p-6 border-b border-gray-100 bg-gray-50/50 flex justify-center">
+                        <h3 className="text-xl font-bold text-gray-800 flex items-center gap-2">
+                            🚀 Projects
+                        </h3>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-6">
+                        {projects.map((proj, idx) => (
+                            <div key={idx} className="border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow">
+                                <div className="flex justify-between items-start mb-2">
+                                    <h4 className="font-bold text-gray-800">{proj.name}</h4>
+                                </div>
+                                <p className="text-sm text-gray-600 leading-relaxed mb-3">
+                                    {proj.description || "No description provided."}
+                                </p>
+                                {/* Extract links from description if any, simplified for now */}
+                                {proj.description && (proj.description.includes("http") || proj.description.includes("github")) && (
+                                    <div className="text-xs text-blue-500 overflow-hidden text-ellipsis whitespace-nowrap bg-blue-50 p-2 rounded">
+                                        🔗 Link detected in description
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+                        {projects.length === 0 && (
+                            <div className="col-span-2 text-center text-gray-400 italic py-4">No projects detected</div>
+                        )}
                     </div>
                 </div>
 

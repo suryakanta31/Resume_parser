@@ -5,6 +5,7 @@ import dateparser
 from datetime import datetime
 from dateutil.relativedelta import relativedelta
 from dateutil import parser as dparser
+from services.text_utils import TextUtils
 
 # Load spaCy model
 try:
@@ -66,6 +67,11 @@ def extract_experience(text: str) -> Dict:
     
     for i, line in enumerate(cleaned_lines):
 
+        # Clean line to remove markdown noise for better matching
+        # But keep a raw version if needed? No, usually cleaning helps matching too.
+        line = TextUtils.clean_markdown(line)
+        cleaned_lines[i] = line # Update the list? No, unsafe while iterating. just use local var.
+
         if not line:
             if current_job and not current_job.get("description_ended"):
                  # maybe paragraph break? for now, just append empty string or ignore
@@ -105,11 +111,17 @@ def extract_experience(text: str) -> Dict:
                 header_candidates.append(line)
             
             # Also check previous lines if the current line doesn't seem to have enough info or just to be safe
-            if prev_line and len(prev_line) < 120:     
-                header_candidates.insert(0, prev_line)
+            if prev_line:
+                # Validate candidate: Must be reasonably short and not look like a sentence
+                clean_prev = TextUtils.clean_markdown(prev_line)
+                if len(clean_prev) < 80 and not clean_prev.strip().endswith('.') and "responsible" not in clean_prev.lower():
+                     header_candidates.insert(0, prev_line)
+                
                 # Check line before that too?
-                if i > 1 and cleaned_lines[i-2] and len(cleaned_lines[i-2]) < 120:
-                     header_candidates.insert(0, cleaned_lines[i-2])
+                if i > 1 and cleaned_lines[i-2]:
+                    clean_prev_2 = TextUtils.clean_markdown(cleaned_lines[i-2])
+                    if len(clean_prev_2) < 80 and not clean_prev_2.strip().endswith('.'):
+                        header_candidates.insert(0, cleaned_lines[i-2])
 
             current_job["header_candidates"] = header_candidates
             
@@ -157,19 +169,36 @@ def extract_experience(text: str) -> Dict:
                      job_title = remaining
             else:
                  # Fallback: Assume first part is Title, second is Company if separator exists
-                 if " at " in full_header_text:
-                     parts = full_header_text.split(" at ", 1)
-                     job_title = parts[0]
-                     company = parts[1]
-                 elif "," in full_header_text:
-                     parts = full_header_text.split(",", 1)
-                     job_title = parts[0]
-                     company = parts[1]
-                 else:
-                     # Just guess the whole thing is the title if no ORG detected
+             # Try to split by common separators if we haven't found a separate company line
+             # Separators: " - ", " – ", " at ", " | ", ","
+             splitters = [" – ", " - ", " | ", " at ", ","]
+             for splitter in splitters:
+                 if splitter in full_header_text:
+                     parts = full_header_text.split(splitter, 1)
+                     job_title = parts[0].strip()
+                     company = parts[1].strip()
+                     # Cleanup date from company if somehow attached
+                     # e.g. "Flipkart (2020-Present)"
+                     if "(" in company and ")" in company:
+                         # Remove date part from company name
+                         company = re.sub(r'\s*\(.*?\)', '', company).strip()
+                     break
+             else:
+                  # Note: This 'else' belongs to the for-loop (executed if no break)
+                  pass
+                  # Just guess the whole thing is the title if no ORG detected
+                  # SAFEGUARD: If title is too long (> 50 chars) and has no clear structure, it's likely a description line
+                  if len(full_header_text) > 50:
+                      job_title = "Unknown Title"
+                      # We can try to extract from the first few words if it looks like a title?
+                      # For now, safer to say Unknown than to put a whole paragraph
+                  else:
                      job_title = full_header_text
         else:
-             job_title = full_header_text
+             if len(full_header_text) > 50:
+                 job_title = "Unknown Title"
+             else:
+                 job_title = full_header_text
 
         # 2. Date Parsing
         start_date = None

@@ -10,7 +10,11 @@ def extract_phone(text: str) -> Optional[str]:
     patterns = [
         r'\+?\d{1,3}[-.\s]?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}', # +1 (555) 123-4567
         r'\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b', # 555-123-4567
-        r'\+\d{10,15}' # International no delimiters
+        r'\+\d{10,15}', # International no delimiters
+        r'\b\d{5}\s?\d{5}\b', # Common Indian format 98765 43210
+        r'\b\d{4}\s?\d{3}\s?\d{3}\b', # 9876 543 210
+        r'Mobile\s*[:.-]\s*[\d+\s-]+', # "Mobile: +91 ..." labeled
+        r'Phone\s*[:.-]\s*[\d+\s-]+' # "Phone: ..." labeled
     ]
     
     potential_numbers = []

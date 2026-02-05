@@ -47,6 +47,9 @@ if nlp and SKILLS_LIST:
 
     ruler.add_patterns(patterns)
 
+# Pre-compute lookup dict for O(1) access
+SKILL_LOOKUP = {s["name"].lower(): s for s in SKILLS_LIST}
+
 def extract_skills(text: str) -> List[Dict]:
     """
     Extracts skills using spaCy EntityRuler backed by skills.json.
@@ -54,6 +57,7 @@ def extract_skills(text: str) -> List[Dict]:
     found_skills = {}
     
     # Process text
+    # Limit text length? No, skills can be anywhere. But spaCy is fast enough usually.
     doc = nlp(text)
     
     # 1. Use EntityRuler matches (SKILL label)
@@ -61,10 +65,8 @@ def extract_skills(text: str) -> List[Dict]:
         if ent.label_ == "SKILL":
             skill_name_lower = ent.text.lower()
             
-            # Find canonical casing and category from DB
-            # This is O(N) lookup per match, but N is 1000, so it's fine. 
-            # Could optimize with a lookup dict if needed.
-            canonical = next((s for s in SKILLS_LIST if s["name"].lower() == skill_name_lower), None)
+            # Optimized O(1) lookup
+            canonical = SKILL_LOOKUP.get(skill_name_lower)
             
             if canonical:
                 name = canonical["name"]

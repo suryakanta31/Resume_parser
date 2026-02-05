@@ -10,7 +10,7 @@ This is a microservice for the Recruiter Search feature, built with Spring Boot 
 ## Configuration
 The database configuration is in `src/main/resources/application.properties`.
 Default credentials:
-- URL: `jdbc:postgresql://localhost:5432/resume_parser_db`
+- URL: `jdbc:postgresql://localhost:5432/resume_parser`
 - User: `postgres`
 - Pass: `password`
 

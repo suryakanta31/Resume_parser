@@ -7,6 +7,8 @@ from services.extractors import (
 from services.extractors.project_extractor import extract_projects
 from services.language_detector import detect_language
 import statistics
+from services.parsing.scoring_engine import ScoringEngine
+from services.text_utils import TextUtils
 
 import time
 
@@ -65,8 +67,8 @@ class ResumeParser:
             "personal_info": personal_info,
             "professional_info": {
                 "total_experience_years": extracted_experience.get("total_experience_years", 0),
-                "current_job_title": extracted_experience.get("current_job_title"),
-                "current_company": extracted_experience.get("current_company"),
+                "current_job_title": TextUtils.clean_job_title(extracted_experience.get("current_job_title", "")),
+                "current_company": TextUtils.clean_markdown(extracted_experience.get("current_company", "")),
                 "confidence": confidence["professional"]
             },
             "skills": skills,
@@ -85,6 +87,10 @@ class ResumeParser:
                 }
             }
         }
+        
+        # 7. AI Confidence Scoring
+        confidence_analysis = ScoringEngine.calculate_score(parsed_data)
+        parsed_data["confidence_analysis"] = confidence_analysis
         
         return parsed_data
 
